@@ -415,12 +415,20 @@
                 links.forEach((link, index) => {
                     const configCard = document.createElement('div');
                     configCard.className = 'config-card';
-                    configCard.innerHTML = `
-                        <span class="config-text">${link}</span>
-                        <button class="btn btn-secondary btnCopy" onclick="copyToClipboard(event, '${link}')" style="padding: 0.5rem 1rem; min-height: auto;">
-                            Copy
-                        </button>
-                    `;
+                    
+                    const configText = document.createElement('span');
+                    configText.className = 'config-text';
+                    configText.textContent = link;
+                    
+                    const copyBtn = document.createElement('button');
+                    copyBtn.className = 'btn btn-secondary btnCopy';
+                    copyBtn.style.padding = '0.5rem 1rem';
+                    copyBtn.style.minHeight = 'auto';
+                    copyBtn.textContent = 'Copy';
+                    copyBtn.onclick = function(e) { copyToClipboard(e, link); };
+                    
+                    configCard.appendChild(configText);
+                    configCard.appendChild(copyBtn);
                     configsSection.appendChild(configCard);
                 });
             }
