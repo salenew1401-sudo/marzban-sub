@@ -1,95 +1,325 @@
-English l [Persian](/persianREADME.md)
+# 🚀 Marzban Subscription Template - Looka Design
+
 <p align="center">
-  <a href="https://github.com/x0sina/marzban-sub" target="_blank" rel="noopener noreferrer">
-    <img src="https://raw.githubusercontent.com/x0sina/marzban-sub/main/PreviewTemplate.png" title="Marzban-Sub"/>
-  </a>
+  <img src="./PreviewTemplate.png" alt="Looka Template Preview" width="800"/>
 </p>
-<h1 align="center">Subscription Template for <a href="https://github.com/Gozargah/Marzban">Marzban Panel</a></h1>
 
-## Table of Contents
-- [Features](#features)
-- [Installation Steps](#installation-steps)
-- [Default Language](#default-language)
-- [Personalization](#personalization)
-- [Host Version](#host-version)
+<div align="center">
 
-# Introduction
-A simple HTML template for better display of user information.
+[![GitHub stars](https://img.shields.io/github/stars/salenew1401-sudo/marzban-sub?style=social)](https://github.com/salenew1401-sudo/marzban-sub/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/salenew1401-sudo/marzban-sub?style=social)](https://github.com/salenew1401-sudo/marzban-sub/network/members)
+[![GitHub issues](https://img.shields.io/github/issues/salenew1401-sudo/marzban-sub)](https://github.com/salenew1401-sudo/marzban-sub/issues)
+[![License](https://img.shields.io/github/license/salenew1401-sudo/marzban-sub)](./LICENSE)
 
-# Features
-- Quick addition of subscription links to apps.
-- Links for downloading required applications.
-- Supports three languages: Russian, English, Persian.
-- Fancy subscription page with an appealing design.
-- Ability to copy configurations with a copy icon at the bottom of the page.
+</div>
 
-# Installation Steps
-1. Download the template file:
-```sh
-sudo wget -N -P /var/lib/marzban/templates/subscription/ https://raw.githubusercontent.com/x0sina/marzban-sub/main/index.html
+---
+
+## 📖 فارسی | English
+
+- [فارسی (Persian)](#-توضیحات-فارسی)
+- [English](#-english-description)
+
+---
+
+## 🇮🇷 توضیحات فارسی
+
+### 📋 درباره پروژه
+
+یک قالب مدرن و حرفه‌ای برای صفحه اشتراک پنل مرزبان با طراحی Glassmorphism و امکانات پیشرفته.
+
+### ✨ ویژگی‌ها
+
+- 🎨 **طراحی Glassmorphism** - کارت‌های شیشه‌ای زیبا و مدرن
+- 🌙 **تم روشن/تاریک** - امکان تغییر تم به صورت داینامیک
+- 📊 **نمایش مصرف پیشرفته** - چارت و پروگرس بار برای نمایش ترافیک مصرفی
+- 📱 **کاملاً ریسپانسیو** - بهینه شده برای موبایل، تبلت و دسکتاپ
+- 🏳️ **پرچم کشورها** - نمایش پرچم برای هر سرور
+- 📲 **QR Code** - امکان نمایش QR Code برای هر کانفیگ
+- 🔄 **کپی سریع** - کپی کردن کانفیگ‌ها با یک کلیک
+- 📱 **راهنمای دانلود اپلیکیشن** - راهنمای کامل برای iOS، Android و Windows
+- 🔐 **امن و بهینه** - استفاده از بهترین شیوه‌های امنیتی
+- 🎯 **بهینه‌سازی SEO** - بهینه شده برای موتورهای جستجو
+- ⚡ **سریع و سبک** - استفاده از CDN برای بارگذاری سریع
+
+### 📦 نصب سریع
+
+#### روش ۱: نصب خودکار (پیشنهادی)
+
+```bash
+sudo bash <(curl -sL https://raw.githubusercontent.com/salenew1401-sudo/marzban-sub/main/install.sh)
 ```
 
-2.	Run the following commands in your server terminal:
+اسکریپت به صورت تعاملی اطلاعات زیر را از شما درخواست می‌کند:
+- **آیدی تلگرام پشتیبانی** (مثال: `@YourSupport`)
+- **لینک کانال تلگرام** (مثال: `@YourChannel`)
+- **نام برند** (مثال: `Looka`)
 
-```sh
+#### روش ۲: نصب دستی
+
+۱. دانلود فایل قالب:
+
+```bash
+sudo wget -N -P /var/lib/marzban/templates/subscription/ https://raw.githubusercontent.com/salenew1401-sudo/marzban-sub/main/index.html
+```
+
+۲. ویرایش فایل برای شخصی‌سازی:
+
+```bash
+sudo nano /var/lib/marzban/templates/subscription/index.html
+```
+
+جایگزینی موارد زیر:
+- `__BRAND_NAME__` → نام برند شما
+- `__SUPPORT_TELEGRAM__` → آیدی تلگرام پشتیبانی (بدون @)
+
+۳. تنظیم فایل `.env`:
+
+```bash
 echo 'CUSTOM_TEMPLATES_DIRECTORY="/var/lib/marzban/templates/"' | sudo tee -a /opt/marzban/.env
 echo 'SUBSCRIPTION_PAGE_TEMPLATE="subscription/index.html"' | sudo tee -a /opt/marzban/.env
 ```
 
-Alternatively, uncomment the following values in the `.env` file located in /opt/marzban by removing the # symbol:
+یا به صورت دستی خطوط زیر را به `/opt/marzban/.env` اضافه کنید:
 
-```sh
+```env
 CUSTOM_TEMPLATES_DIRECTORY="/var/lib/marzban/templates/"
 SUBSCRIPTION_PAGE_TEMPLATE="subscription/index.html"
 ```
 
-3. Restart marzban
-```
+۴. ریستارت مرزبان:
+
+```bash
 sudo marzban restart
 ```
 
-## Update
-To update the template, repeat step 1.
+### 🔄 بروزرسانی
 
-## Default Language
-To change the default language, go to the end of the HTML file and adjust the select tag for your preferred language. Example:
+برای بروزرسانی قالب، مرحله ۱ نصب را دوباره اجرا کنید:
 
-```sh
-<select id="countries" class="border text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 bg-gray-700 border-gray-600 placeholder-gray-400 text-white">
-  <option value="fa">فارسی</option>
-  <option value="en">English</option>
-  <option value="ru">Русский</option>
-</select>
+```bash
+sudo bash <(curl -sL https://raw.githubusercontent.com/salenew1401-sudo/marzban-sub/main/install.sh)
 ```
 
-In this example, the default language is Persian.
+یا به صورت دستی فایل را دوباره دانلود کنید.
 
-# Personalization
-To personalize the Telegram ID, background image and user logo, changes must be included in the html file, which is possible by searching for some values.
-To search using nano, first open the file with nano with the following command:
-```
-nano /var/lib/marzban/templates/subscription/index.html
-```
-Then open the search bar with Ctrl + W combination buttons and search for the following phrase to change Telegram support ID:
-```
-https://t.me/yourID
-```
-Search for the user's logo:
-```
-images/marzban.svg
-```
-Search for the background image:
-```
-background: url('https://4kwallpapers.com
-```
-After making changes, save the file and restart Marzban.
+### 🎨 شخصی‌سازی پیشرفته
 
-## Host Version
-To use the host version, upload the sub folder to the host and change the value of BASE_URL to your panel address in the index.php file just like the following example. Remember to write http if you don't have an SSL for your panel domain.
-```
-const BASE_URL = "https://BaseUrl:PORT";
-```
-If you dont have an SSL certificate for your panel domain, use http.
+#### تغییر رنگ‌های قالب
 
-## Copyright
-This template is based on <a href="https://github.com/Gozargah/Marzban">Marzban Templates<a> design.
+فایل `index.html` را ویرایش کرده و در بخش `<style>` رنگ‌های مورد نظر را تغییر دهید:
+
+```css
+:root {
+    --blue-600: #3b82f6;    /* آبی اصلی */
+    --cyan-500: #06b6d4;    /* سیان */
+    --indigo-600: #4f46e5;  /* بنفش */
+}
+```
+
+#### افزودن لوگوی سفارشی
+
+می‌توانید لوگوی Shield در Header را با لوگوی خود جایگزین کنید:
+
+```html
+<div class="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-blue-600 to-cyan-500 rounded-2xl flex items-center justify-center shadow-lg shadow-blue-500/25 ring-2 ring-white/10">
+    <!-- SVG لوگوی شما اینجا -->
+    <img src="YOUR_LOGO_URL" alt="Logo" class="w-6 h-6 sm:w-7 sm:h-7">
+</div>
+```
+
+### 🛠️ پشتیبانی و مشکلات
+
+اگر با مشکلی مواجه شدید:
+
+1. **بررسی لاگ‌های مرزبان:**
+   ```bash
+   marzban logs
+   ```
+
+2. **بررسی دسترسی‌های فایل:**
+   ```bash
+   ls -la /var/lib/marzban/templates/subscription/
+   ```
+
+3. **ایجاد Issue** در [GitHub Issues](https://github.com/salenew1401-sudo/marzban-sub/issues)
+
+### 📸 اسکرینشات‌ها
+
+<details>
+<summary>مشاهده اسکرینشات‌های بیشتر</summary>
+
+#### تم روشن
+![Light Theme](./1.jpg)
+
+#### تم تاریک
+![Dark Theme](./2.jpg)
+
+</details>
+
+### 🙏 تشکر و قدردانی
+
+این پروژه با الهام از:
+- [Marzban Panel](https://github.com/Gozargah/Marzban) - پنل مدیریت
+- [Template Generator](https://github.com/tawanamohammadi/template-gernator) - طراحی اولیه React
+
+### 📄 لایسنس
+
+این پروژه تحت لایسنس MIT منتشر شده است. برای اطلاعات بیشتر فایل [LICENSE](./LICENSE) را مشاهده کنید.
+
+---
+
+## 🇬🇧 English Description
+
+### 📋 About
+
+A modern and professional subscription page template for Marzban panel with Glassmorphism design and advanced features.
+
+### ✨ Features
+
+- 🎨 **Glassmorphism Design** - Beautiful modern glass-style cards
+- 🌙 **Light/Dark Theme** - Dynamic theme switching capability
+- 📊 **Advanced Usage Display** - Charts and progress bars for traffic monitoring
+- 📱 **Fully Responsive** - Optimized for mobile, tablet, and desktop
+- 🏳️ **Country Flags** - Display flags for each server
+- 📲 **QR Code** - Show QR code for each configuration
+- 🔄 **Quick Copy** - Copy configs with one click
+- 📱 **App Download Guide** - Complete guide for iOS, Android, and Windows
+- 🔐 **Secure & Optimized** - Following best security practices
+- 🎯 **SEO Optimized** - Optimized for search engines
+- ⚡ **Fast & Lightweight** - Using CDN for fast loading
+
+### 📦 Quick Installation
+
+#### Method 1: Automatic Installation (Recommended)
+
+```bash
+sudo bash <(curl -sL https://raw.githubusercontent.com/salenew1401-sudo/marzban-sub/main/install.sh)
+```
+
+The script will interactively ask for:
+- **Telegram Support ID** (e.g., `@YourSupport`)
+- **Telegram Channel Link** (e.g., `@YourChannel`)
+- **Brand Name** (e.g., `Looka`)
+
+#### Method 2: Manual Installation
+
+1. Download the template file:
+
+```bash
+sudo wget -N -P /var/lib/marzban/templates/subscription/ https://raw.githubusercontent.com/salenew1401-sudo/marzban-sub/main/index.html
+```
+
+2. Edit the file for customization:
+
+```bash
+sudo nano /var/lib/marzban/templates/subscription/index.html
+```
+
+Replace these placeholders:
+- `__BRAND_NAME__` → Your brand name
+- `__SUPPORT_TELEGRAM__` → Telegram support ID (without @)
+
+3. Configure `.env` file:
+
+```bash
+echo 'CUSTOM_TEMPLATES_DIRECTORY="/var/lib/marzban/templates/"' | sudo tee -a /opt/marzban/.env
+echo 'SUBSCRIPTION_PAGE_TEMPLATE="subscription/index.html"' | sudo tee -a /opt/marzban/.env
+```
+
+Or manually add to `/opt/marzban/.env`:
+
+```env
+CUSTOM_TEMPLATES_DIRECTORY="/var/lib/marzban/templates/"
+SUBSCRIPTION_PAGE_TEMPLATE="subscription/index.html"
+```
+
+4. Restart Marzban:
+
+```bash
+sudo marzban restart
+```
+
+### 🔄 Update
+
+To update the template, re-run installation step 1:
+
+```bash
+sudo bash <(curl -sL https://raw.githubusercontent.com/salenew1401-sudo/marzban-sub/main/install.sh)
+```
+
+Or manually download the file again.
+
+### 🎨 Advanced Customization
+
+#### Change Template Colors
+
+Edit `index.html` and modify colors in the `<style>` section:
+
+```css
+:root {
+    --blue-600: #3b82f6;    /* Primary blue */
+    --cyan-500: #06b6d4;    /* Cyan */
+    --indigo-600: #4f46e5;  /* Purple */
+}
+```
+
+#### Add Custom Logo
+
+You can replace the Shield logo in the Header with your own:
+
+```html
+<div class="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-blue-600 to-cyan-500 rounded-2xl flex items-center justify-center shadow-lg shadow-blue-500/25 ring-2 ring-white/10">
+    <!-- Your logo SVG here -->
+    <img src="YOUR_LOGO_URL" alt="Logo" class="w-6 h-6 sm:w-7 sm:h-7">
+</div>
+```
+
+### 🛠️ Support & Issues
+
+If you encounter any problems:
+
+1. **Check Marzban logs:**
+   ```bash
+   marzban logs
+   ```
+
+2. **Check file permissions:**
+   ```bash
+   ls -la /var/lib/marzban/templates/subscription/
+   ```
+
+3. **Create an Issue** at [GitHub Issues](https://github.com/salenew1401-sudo/marzban-sub/issues)
+
+### 📸 Screenshots
+
+<details>
+<summary>View more screenshots</summary>
+
+#### Light Theme
+![Light Theme](./1.jpg)
+
+#### Dark Theme
+![Dark Theme](./2.jpg)
+
+</details>
+
+### 🙏 Acknowledgments
+
+This project is inspired by:
+- [Marzban Panel](https://github.com/Gozargah/Marzban) - Management panel
+- [Template Generator](https://github.com/tawanamohammadi/template-gernator) - Initial React design
+
+### 📄 License
+
+This project is released under the MIT License. See [LICENSE](./LICENSE) file for more information.
+
+---
+
+<div align="center">
+
+**⭐ If you like this project, please give it a star!**
+
+**Made with ❤️ for the Marzban community**
+
+</div>
