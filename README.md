@@ -71,8 +71,7 @@ sudo nano /var/lib/marzban/templates/subscription/index.html
 
 جایگزینی موارد زیر:
 - `__BRAND_NAME__` → نام برند شما
-- `__SUPPORT_TELEGRAM__` → آیدی تلگرام پشتیبانی
-- `__CHANNEL_TELEGRAM__` → لینک کانال تلگرام
+- `__SUPPORT_TELEGRAM__` → آیدی تلگرام پشتیبانی (بدون @)
 
 ۳. تنظیم فایل `.env`:
 
@@ -219,8 +218,7 @@ sudo nano /var/lib/marzban/templates/subscription/index.html
 
 Replace these placeholders:
 - `__BRAND_NAME__` → Your brand name
-- `__SUPPORT_TELEGRAM__` → Telegram support ID
-- `__CHANNEL_TELEGRAM__` → Telegram channel link
+- `__SUPPORT_TELEGRAM__` → Telegram support ID (without @)
 
 3. Configure `.env` file:
 

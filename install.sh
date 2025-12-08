@@ -96,6 +96,7 @@ if ! head -n 1 /tmp/index.html.download | grep -q "<!DOCTYPE html>"; then
 fi
 
 # Check file size (should be reasonable, between 100KB and 10MB)
+# Uses stat -f (BSD/macOS) or stat -c (Linux) for cross-platform compatibility
 file_size=$(stat -f%z "/tmp/index.html.download" 2>/dev/null || stat -c%s "/tmp/index.html.download" 2>/dev/null)
 if [ "$file_size" -lt 102400 ] || [ "$file_size" -gt 10485760 ]; then
     echo "❌ اندازه فایل غیرعادی است / File size is abnormal"

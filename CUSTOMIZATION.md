@@ -124,9 +124,9 @@ After customization, test your template:
    - Verify support links work
    - Test responsive design on mobile
 
-## 📱 Adding Channel Section
+## 📱 Adding Channel Section (Optional)
 
-To add a Telegram channel button, find the support section and add:
+To add a Telegram channel button, find the support section and manually add:
 
 ```html
 <!-- After Support Section -->
@@ -137,7 +137,7 @@ To add a Telegram channel button, find the support section and add:
     <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 1.5rem;">
         Join our channel for updates and news
     </p>
-    <a href="https://t.me/__CHANNEL_TELEGRAM__" class="btn btn-secondary" style="width: 100%;">
+    <a href="https://t.me/YourChannelName" class="btn btn-secondary" style="width: 100%;">
         <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM16.64 16.36C16.49 17.34 15.97 18.97 15.97 18.97C15.97 18.97 15.81 19.43 15.37 19.61C14.93 19.79 14.37 19.57 14.09 19.37C13.81 19.17 11.62 17.78 10.79 17.12C10.57 16.95 10.35 16.61 10.79 16.22C11.85 15.26 13.16 14.07 14.04 13.22C14.4 12.88 14.76 12.16 13.54 13.02L9.82 15.43C9.82 15.43 9.39 15.69 8.59 15.45C7.79 15.21 6.84 14.87 6.84 14.87C6.84 14.87 6.24 14.52 7.03 14.16C8.76 13.36 16.08 10.68 16.08 10.68C16.08 10.68 17.12 10.26 17.12 11.13C17.12 11.55 16.93 13.07 16.64 16.36Z"/>
         </svg>
@@ -145,6 +145,8 @@ To add a Telegram channel button, find the support section and add:
     </a>
 </div>
 ```
+
+**Note:** Replace `YourChannelName` with your actual Telegram channel username (without @).
 
 ## 🎯 Best Practices
 
