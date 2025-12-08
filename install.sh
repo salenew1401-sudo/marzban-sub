@@ -19,19 +19,24 @@ fi
 
 # Function to sanitize input for sed
 sanitize_for_sed() {
-    # Escape special characters for sed: / \ & and newlines
-    echo "$1" | sed 's/[\/&\]/\\&/g'
+    # Escape special characters for sed: / \ & @ and newlines
+    echo "$1" | sed 's/[\/&\\@]/\\&/g'
 }
 
 # Function to validate Telegram ID
 validate_telegram_id() {
     local id="$1"
-    # Check if it starts with @ and contains only valid characters (letters, numbers, underscore)
+    # Check if it starts with @ and the username part is 5-32 characters (letters, numbers, underscore)
     if [[ "$id" =~ ^@[a-zA-Z0-9_]{5,32}$ ]]; then
         return 0
     else
         return 1
     fi
+}
+
+# Function to strip @ from Telegram ID for URL
+strip_at_symbol() {
+    echo "$1" | sed 's/^@//'
 }
 
 # Get user inputs with Persian and English prompts
@@ -57,8 +62,11 @@ done
 read -p "نام برند شما (مثال: Looka) / Your Brand Name (e.g., Looka): " BRAND_NAME
 BRAND_NAME=${BRAND_NAME:-Looka}
 
+# Strip @ from Telegram ID for URL (Telegram URLs don't include @)
+SUPPORT_ID_URL=$(strip_at_symbol "$SUPPORT_ID")
+
 # Sanitize inputs for sed
-SUPPORT_ID_SAFE=$(sanitize_for_sed "$SUPPORT_ID")
+SUPPORT_ID_URL_SAFE=$(sanitize_for_sed "$SUPPORT_ID_URL")
 BRAND_NAME_SAFE=$(sanitize_for_sed "$BRAND_NAME")
 
 echo ""
@@ -77,19 +85,46 @@ if ! wget --secure-protocol=TLSv1_2 -q --show-progress -O /tmp/index.html.downlo
     exit 1
 fi
 
-# Basic file validation - check if it's an HTML file
+# File validation
+echo "🔍 اعتبارسنجی فایل / Validating file..."
+
+# Check if it's an HTML file
 if ! head -n 1 /tmp/index.html.download | grep -q "<!DOCTYPE html>"; then
-    echo "❌ فایل دانلود شده معتبر نیست / Downloaded file is not valid"
+    echo "❌ فایل دانلود شده معتبر نیست / Downloaded file is not valid HTML"
     rm -f /tmp/index.html.download
     exit 1
 fi
+
+# Check file size (should be reasonable, between 100KB and 10MB)
+file_size=$(stat -f%z "/tmp/index.html.download" 2>/dev/null || stat -c%s "/tmp/index.html.download" 2>/dev/null)
+if [ "$file_size" -lt 102400 ] || [ "$file_size" -gt 10485760 ]; then
+    echo "❌ اندازه فایل غیرعادی است / File size is abnormal"
+    rm -f /tmp/index.html.download
+    exit 1
+fi
+
+# Check if template contains expected placeholders
+if ! grep -q "__BRAND_NAME__" /tmp/index.html.download || ! grep -q "__SUPPORT_TELEGRAM__" /tmp/index.html.download; then
+    echo "❌ فایل دانلود شده فاقد placeholderهای مورد نیاز است / Downloaded file missing required placeholders"
+    rm -f /tmp/index.html.download
+    exit 1
+fi
+
+# Check if file contains Marzban template variables
+if ! grep -q "{{ user.username }}" /tmp/index.html.download; then
+    echo "❌ فایل دانلود شده فاقد متغیرهای مرزبان است / Downloaded file missing Marzban variables"
+    rm -f /tmp/index.html.download
+    exit 1
+fi
+
+echo "✅ فایل معتبر است / File is valid"
 
 # Move to final location after validation
 mv /tmp/index.html.download /tmp/index.html
 
 # Replace placeholders with user input (using safe delimiters)
 echo "🔄 شخصی‌سازی قالب / Customizing template..."
-sed -i "s|__SUPPORT_TELEGRAM__|$SUPPORT_ID_SAFE|g" /tmp/index.html
+sed -i "s|__SUPPORT_TELEGRAM__|$SUPPORT_ID_URL_SAFE|g" /tmp/index.html
 sed -i "s|__BRAND_NAME__|$BRAND_NAME_SAFE|g" /tmp/index.html
 
 # Create templates directory if it doesn't exist
