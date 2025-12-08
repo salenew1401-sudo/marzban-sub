@@ -23,12 +23,10 @@ echo "📝 Please enter the following information:"
 echo ""
 
 read -p "آیدی تلگرام پشتیبانی (مثال: @YourSupport) / Telegram Support ID (e.g., @YourSupport): " SUPPORT_ID
-read -p "لینک کانال تلگرام (مثال: @YourChannel) / Telegram Channel Link (e.g., @YourChannel): " CHANNEL_ID  
 read -p "نام برند شما (مثال: Looka) / Your Brand Name (e.g., Looka): " BRAND_NAME
 
 # Set defaults if empty
 SUPPORT_ID=${SUPPORT_ID:-@Support}
-CHANNEL_ID=${CHANNEL_ID:-@Channel}
 BRAND_NAME=${BRAND_NAME:-Looka}
 
 echo ""
@@ -49,7 +47,6 @@ fi
 # Replace placeholders with user input
 echo "🔄 شخصی‌سازی قالب / Customizing template..."
 sed -i "s/__SUPPORT_TELEGRAM__/$SUPPORT_ID/g" /tmp/index.html
-sed -i "s/__CHANNEL_TELEGRAM__/$CHANNEL_ID/g" /tmp/index.html
 sed -i "s/__BRAND_NAME__/$BRAND_NAME/g" /tmp/index.html
 
 # Create templates directory if it doesn't exist
@@ -105,7 +102,6 @@ echo ""
 echo "📌 اطلاعات شخصی‌سازی شما / Your customization:"
 echo "   🏷️  برند / Brand: $BRAND_NAME"
 echo "   💬 پشتیبانی / Support: $SUPPORT_ID"
-echo "   📢 کانال / Channel: $CHANNEL_ID"
 echo ""
 echo "🔄 برای اعمال تغییرات، مرزبان را ریستارت کنید:"
 echo "🔄 To apply changes, restart Marzban:"

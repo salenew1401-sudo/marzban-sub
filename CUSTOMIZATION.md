@@ -34,13 +34,6 @@ The template uses the following placeholders that need to be replaced during ins
 <a href="https://t.me/@FastNetSupport">
 ```
 
-### 3. `__CHANNEL_TELEGRAM__`
-**Location:** Channel promotion sections  
-**Purpose:** Your Telegram news/update channel  
-**Example:** `@YourChannel`, `@FastNetNews`
-
-**Note:** Currently, this placeholder is prepared but not actively used in all sections. You can add it manually where needed.
-
 ## 🔧 Manual Customization
 
 ### Changing Colors
@@ -113,7 +106,7 @@ After customization, test your template:
 
 1. **Check placeholder replacement:**
    ```bash
-   grep -E "__BRAND_NAME__|__SUPPORT_TELEGRAM__|__CHANNEL_TELEGRAM__" /var/lib/marzban/templates/subscription/index.html
+   grep -E "__BRAND_NAME__|__SUPPORT_TELEGRAM__" /var/lib/marzban/templates/subscription/index.html
    ```
    
    If this returns nothing, all placeholders have been replaced ✅
