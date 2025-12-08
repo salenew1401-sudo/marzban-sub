@@ -31,7 +31,7 @@ The template uses the following placeholders that need to be replaced during ins
 <a href="https://t.me/__SUPPORT_TELEGRAM__">
 
 <!-- After (example) -->
-<a href="https://t.me/@FastNetSupport">
+<a href="https://t.me/FastNetSupport">
 ```
 
 ## 🔧 Manual Customization

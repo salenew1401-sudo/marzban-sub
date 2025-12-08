@@ -3,6 +3,10 @@
 # 🚀 Installation script for Looka Template for Marzban Panel
 # This script installs a modern, responsive subscription page template
 
+# Configuration
+readonly MIN_FILE_SIZE=102400      # 100KB minimum
+readonly MAX_FILE_SIZE=10485760    # 10MB maximum
+
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 echo "🚀 نصب قالب Looka برای پنل مرزبان"
 echo "🚀 Installing Looka Template for Marzban Panel"
@@ -78,8 +82,8 @@ echo "━━━━━━━━━━━━━━━━━━━━━━━━�
 # Download the template file
 echo "📥 دانلود فایل قالب / Downloading template file..."
 
-# Use HTTPS and verify certificate
-if ! wget --secure-protocol=TLSv1_2 -q --show-progress -O /tmp/index.html.download https://raw.githubusercontent.com/salenew1401-sudo/marzban-sub/main/index.html; then
+# Use HTTPS with certificate verification (modern wget uses secure protocols by default)
+if ! wget --https-only -q --show-progress -O /tmp/index.html.download https://raw.githubusercontent.com/salenew1401-sudo/marzban-sub/main/index.html; then
     echo "❌ خطا در دانلود فایل / Error downloading file"
     rm -f /tmp/index.html.download
     exit 1
@@ -95,11 +99,11 @@ if ! head -n 1 /tmp/index.html.download | grep -q "<!DOCTYPE html>"; then
     exit 1
 fi
 
-# Check file size (should be reasonable, between 100KB and 10MB)
+# Check file size (should be reasonable)
 # Uses stat -f (BSD/macOS) or stat -c (Linux) for cross-platform compatibility
 file_size=$(stat -f%z "/tmp/index.html.download" 2>/dev/null || stat -c%s "/tmp/index.html.download" 2>/dev/null)
-if [ "$file_size" -lt 102400 ] || [ "$file_size" -gt 10485760 ]; then
-    echo "❌ اندازه فایل غیرعادی است / File size is abnormal"
+if [ "$file_size" -lt "$MIN_FILE_SIZE" ] || [ "$file_size" -gt "$MAX_FILE_SIZE" ]; then
+    echo "❌ اندازه فایل غیرعادی است / File size is abnormal (${file_size} bytes)"
     rm -f /tmp/index.html.download
     exit 1
 fi
