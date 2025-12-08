@@ -17,17 +17,49 @@ if [ "$EUID" -ne 0 ]; then
     exit 1
 fi
 
+# Function to sanitize input for sed
+sanitize_for_sed() {
+    # Escape special characters for sed: / \ & and newlines
+    echo "$1" | sed 's/[\/&\]/\\&/g'
+}
+
+# Function to validate Telegram ID
+validate_telegram_id() {
+    local id="$1"
+    # Check if it starts with @ and contains only valid characters (letters, numbers, underscore)
+    if [[ "$id" =~ ^@[a-zA-Z0-9_]{5,32}$ ]]; then
+        return 0
+    else
+        return 1
+    fi
+}
+
 # Get user inputs with Persian and English prompts
 echo "📝 لطفاً اطلاعات زیر را وارد کنید:"
 echo "📝 Please enter the following information:"
 echo ""
 
-read -p "آیدی تلگرام پشتیبانی (مثال: @YourSupport) / Telegram Support ID (e.g., @YourSupport): " SUPPORT_ID
-read -p "نام برند شما (مثال: Looka) / Your Brand Name (e.g., Looka): " BRAND_NAME
+# Get and validate Telegram Support ID
+while true; do
+    read -p "آیدی تلگرام پشتیبانی (مثال: @YourSupport) / Telegram Support ID (e.g., @YourSupport): " SUPPORT_ID
+    SUPPORT_ID=${SUPPORT_ID:-@Support}
+    
+    if validate_telegram_id "$SUPPORT_ID"; then
+        break
+    else
+        echo "⚠️  فرمت نامعتبر! آیدی باید با @ شروع شود و بین 5 تا 32 کاراکتر باشد"
+        echo "⚠️  Invalid format! ID must start with @ and be 5-32 characters long"
+        echo ""
+    fi
+done
 
-# Set defaults if empty
-SUPPORT_ID=${SUPPORT_ID:-@Support}
+# Get Brand Name
+read -p "نام برند شما (مثال: Looka) / Your Brand Name (e.g., Looka): " BRAND_NAME
 BRAND_NAME=${BRAND_NAME:-Looka}
+
+# Sanitize inputs for sed
+SUPPORT_ID_SAFE=$(sanitize_for_sed "$SUPPORT_ID")
+BRAND_NAME_SAFE=$(sanitize_for_sed "$BRAND_NAME")
 
 echo ""
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
@@ -37,17 +69,28 @@ echo "━━━━━━━━━━━━━━━━━━━━━━━━�
 
 # Download the template file
 echo "📥 دانلود فایل قالب / Downloading template file..."
-wget -q --show-progress -O /tmp/index.html https://raw.githubusercontent.com/salenew1401-sudo/marzban-sub/main/index.html
 
-if [ $? -ne 0 ]; then
+# Use HTTPS and verify certificate
+if ! wget --secure-protocol=TLSv1_2 -q --show-progress -O /tmp/index.html.download https://raw.githubusercontent.com/salenew1401-sudo/marzban-sub/main/index.html; then
     echo "❌ خطا در دانلود فایل / Error downloading file"
+    rm -f /tmp/index.html.download
     exit 1
 fi
 
-# Replace placeholders with user input
+# Basic file validation - check if it's an HTML file
+if ! head -n 1 /tmp/index.html.download | grep -q "<!DOCTYPE html>"; then
+    echo "❌ فایل دانلود شده معتبر نیست / Downloaded file is not valid"
+    rm -f /tmp/index.html.download
+    exit 1
+fi
+
+# Move to final location after validation
+mv /tmp/index.html.download /tmp/index.html
+
+# Replace placeholders with user input (using safe delimiters)
 echo "🔄 شخصی‌سازی قالب / Customizing template..."
-sed -i "s/__SUPPORT_TELEGRAM__/$SUPPORT_ID/g" /tmp/index.html
-sed -i "s/__BRAND_NAME__/$BRAND_NAME/g" /tmp/index.html
+sed -i "s|__SUPPORT_TELEGRAM__|$SUPPORT_ID_SAFE|g" /tmp/index.html
+sed -i "s|__BRAND_NAME__|$BRAND_NAME_SAFE|g" /tmp/index.html
 
 # Create templates directory if it doesn't exist
 echo "📁 ایجاد پوشه‌های مورد نیاز / Creating required directories..."
