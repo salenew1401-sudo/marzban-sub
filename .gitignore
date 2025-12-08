@@ -1,1 +1,6 @@
 *.backup
+*.old_backup
+*.new
+.DS_Store
+node_modules/
+dist/
